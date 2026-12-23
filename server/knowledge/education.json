@@ -1,0 +1,13 @@
+{
+  "section": "Education",
+  "keywords": ["education", "study", "studies", "university", "college", "vit", "vellore", "degree", "btech", "b.tech", "cgpa", "gpa", "grades", "year", "course", "coursework", "student", "graduate", "graduation"],
+  "content": {
+    "degree": "Bachelor of Technology (B.Tech) in Information Technology",
+    "university": "Vellore Institute of Technology (VIT), Vellore, India",
+    "duration": "2024 to 2028",
+    "current_status": "Third-year B.Tech student",
+    "cgpa": "8.38 / 10",
+    "additional_course": "MATLAB and Simulink value-added course at VIT (2024): numerical analysis, visualization and system modeling",
+    "cs_fundamentals_studied": ["Data structures and algorithms (DSA)", "Object-oriented programming (OOP)", "Database management systems (DBMS)", "Operating systems"]
+  }
+}

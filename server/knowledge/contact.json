@@ -1,0 +1,12 @@
+{
+  "section": "Contact information",
+  "keywords": ["contact", "reach", "email", "mail", "linkedin", "github", "connect", "hire", "message", "talk", "phone", "number", "call", "resume", "cv"],
+  "always": true,
+  "content": {
+    "email": "adityaarai004@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/adityaarai04",
+    "github": "https://github.com/Aditya04-hub",
+    "portfolio_contact_section": "The Contact section at the bottom of this page",
+    "not_shared": "No phone number or home address is shared publicly. If asked, offer the email address instead."
+  }
+}

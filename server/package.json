@@ -1,0 +1,17 @@
+{
+  "name": "aditya-ai-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Backend for Aditya AI, the chatbot on Aditya Rai's portfolio (Gemini API).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

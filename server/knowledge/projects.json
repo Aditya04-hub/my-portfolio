@@ -1,0 +1,65 @@
+{
+  "section": "Projects",
+  "keywords": ["project", "projects", "built", "build", "work", "portfolio", "cerebrogenie", "cerebro", "genie", "netra", "netrarakshak", "rakshak", "retina", "retinal", "retinopathy", "diabetic", "eye", "fundus", "medical", "fileguardian", "file guardian", "linux", "security", "monitor", "mentor", "mentorship", "learning", "accuracy", "model", "results", "metrics", "explain"],
+  "content": {
+    "projects": [
+      {
+        "name": "NetraRakshak AI (also referred to as Netra AI)",
+        "one_line": "AI-powered diabetic retinopathy screening and grading from retinal fundus images.",
+        "plain_language": "Diabetes can damage the blood vessels in the back of the eye. This project trains deep learning models to look at photos of the retina and grade how severe that damage is, so that people who need a specialist could be flagged earlier. It is a research and academic project.",
+        "task": "5-grade diabetic retinopathy classification, plus a referable vs non-referable DR view",
+        "dataset_size": "8,520 retinal images",
+        "approach": [
+          "Compared 5 CNN / Transformer hybrid deep learning models",
+          "Architectures explored include ResNet-50 and Vision Transformer (ViT-B/16) in a hybrid design",
+          "CLAHE (contrast limited adaptive histogram equalization) preprocessing of fundus images",
+          "Stratified 10-fold cross-validation",
+          "GAN-based augmentation applied to training data only",
+          "Grad-CAM explainability to show which retinal regions drove a prediction",
+          "A super-resolution network that recovers 86% of the accuracy lost on low-resolution scans"
+        ],
+        "reported_results_on_portfolio": {
+          "accuracy": "85.04%",
+          "quadratic_weighted_kappa": "0.916",
+          "auc": "97.66%",
+          "macro_precision": "84.96%",
+          "macro_recall": "84.43%",
+          "macro_f1": "84.62%",
+          "weighted_f1": "85.05%",
+          "referable_dr_accuracy": "92.78%",
+          "referable_dr_sensitivity": "90.75%",
+          "referable_dr_specificity": "94.93%"
+        },
+        "tools": ["Python", "PyTorch", "CNNs", "Vision Transformers", "OpenCV", "Transfer learning"],
+        "important_limits": "This is a research project. It is not clinically approved, not a medical device and not deployed in hospitals. Never say otherwise."
+      },
+      {
+        "name": "CerebroGenie",
+        "one_line": "An intelligent student mentorship and personalized learning platform.",
+        "features": [
+          "Connects students with mentors",
+          "Personalized, optimized learning paths",
+          "Learning resource recommendations",
+          "Student progress tracking",
+          "Mentor-student interaction",
+          "Planned intelligent chatbot capability"
+        ],
+        "patent_link": "Its learning path optimizer (a cognitive load and prerequisite path optimizer for an adaptive learning platform) is the basis of Aditya's published patent application, number 202641085223 (publication IN202641085223). The application is published, NOT granted."
+      },
+      {
+        "name": "FileGuardian",
+        "one_line": "A real-time Linux file access monitor.",
+        "features": [
+          "SHA-256 integrity checks to catch tampered files",
+          "Process attribution via /proc and auditd (which process touched which file)",
+          "A rule-based policy engine",
+          "A live dashboard (Flask with server-sent events)",
+          "SQLite in WAL mode",
+          "Sustains about 350 file events per second",
+          "Covered by 40+ automated tests"
+        ],
+        "tools": ["Python", "Flask", "SQLite", "inotify", "auditd", "Linux"]
+      }
+    ]
+  }
+}

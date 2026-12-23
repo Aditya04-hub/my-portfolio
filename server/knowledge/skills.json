@@ -1,0 +1,19 @@
+{
+  "section": "Technical skills",
+  "keywords": ["skill", "skills", "technical", "tech", "stack", "language", "languages", "python", "java", "c++", "sql", "javascript", "pytorch", "ml", "ai", "machine learning", "deep learning", "computer vision", "backend", "database", "tools", "know", "experience", "nlp", "data analysis", "html", "css"],
+  "content": {
+    "note": "Only skills listed on Aditya's portfolio are included. Do not claim skills that are not listed here. Natural language processing is NOT listed as a demonstrated skill.",
+    "programming_languages": ["Python", "Java", "C++", "C", "SQL", "JavaScript", "R"],
+    "ai_ml": ["PyTorch", "Deep learning with CNNs and Vision Transformers", "Transfer learning", "Computer vision with OpenCV", "NumPy", "Pandas", "Scikit-learn", "Model evaluation (F1, QWK, AUC, sensitivity, specificity)"],
+    "data_analysis": "Data analysis with NumPy and Pandas, as part of his ML work",
+    "backend_and_web": ["FastAPI", "Flask", "REST APIs", "HTML", "CSS", "JavaScript"],
+    "databases": ["MySQL", "MongoDB", "SQLite"],
+    "tools": ["Git", "GitHub", "Linux", "VS Code", "MATLAB", "Simulink"],
+    "cs_fundamentals": ["DSA", "OOP", "DBMS", "Operating systems"],
+    "where_used": {
+      "Python, PyTorch, CNNs, OpenCV": "NetraRakshak AI",
+      "Python, Flask, SQLite, Linux internals (inotify, /proc, auditd)": "FileGuardian",
+      "MATLAB, Simulink": "A value-added course at VIT"
+    }
+  }
+}

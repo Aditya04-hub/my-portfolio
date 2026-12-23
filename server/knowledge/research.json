@@ -1,0 +1,17 @@
+{
+  "section": "Research and patent",
+  "keywords": ["patent", "research", "invention", "inventor", "co-inventor", "publication", "published", "granted", "paper", "papers", "cognitive", "optimizer", "adaptive"],
+  "content": {
+    "patent": {
+      "role": "Co-inventor",
+      "title": "Cognitive load and prerequisite path optimizer for an adaptive learning platform",
+      "application_number": "202641085223",
+      "publication_number": "IN202641085223",
+      "published": "July 2026",
+      "status": "Published patent application. It has NOT been granted. Always describe it as a published application, never as a granted patent.",
+      "related_project": "CerebroGenie's learning path optimizer"
+    },
+    "research_work": "NetraRakshak AI is his main research-style project: a comparison of CNN / Transformer hybrid models for diabetic retinopathy grading (see Projects).",
+    "publications": "No journal or conference papers are listed. Never invent any."
+  }
+}

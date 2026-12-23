@@ -1,0 +1,17 @@
+{
+  "section": "Personal profile",
+  "keywords": ["aditya", "who", "about", "himself", "introduce", "profile", "summary", "background", "tell me"],
+  "always": true,
+  "content": {
+    "name": "Aditya Rai",
+    "summary": "Information Technology undergraduate at Vellore Institute of Technology (VIT), Vellore, currently in the third year of a B.Tech (2024 to 2028). He builds AI for diabetic retinopathy (eye) screening, security tools for Linux and platforms that help students learn.",
+    "in_his_words": "He likes problems where a model has to be right for real people: grading retinal scans for diabetic retinopathy, catching tampered files on a Linux machine, or finding the best learning path for a student.",
+    "works_mostly_with": "Python and PyTorch; builds backends with FastAPI and Flask.",
+    "availability": "Open to internships, research collaborations and project opportunities.",
+    "headline_facts": [
+      "CGPA 8.38 out of 10 at VIT",
+      "Co-inventor on one published patent application (not granted)",
+      "0.916 quadratic weighted kappa (QWK) on retinal image grading in NetraRakshak AI"
+    ]
+  }
+}
