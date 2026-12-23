@@ -26,7 +26,7 @@ problem:'Students often study topics in the wrong order or take on too much at o
 built:'A learner lists the topics of a subject, which topics depend on which, how complex each one is and how familiar it already feels. CerebroGenie builds a prerequisite graph, estimates the cognitive load of every topic and works out a study order that respects every prerequisite while avoiding overload.\nThe order adapts when the learner finishes a topic or changes a rating, and every change is explained. Accounts and plans are stored in Supabase (PostgreSQL with row-level security).',
 stack:['Next.js 16','React 19','TypeScript','Tailwind CSS 4','shadcn/ui','React Flow','Recharts','Supabase','PostgreSQL'],
 result:'The method is the basis of Indian patent application 202641085223 (published, not granted), on which I am a co-inventor. It uses no paid service and no AI API. Checked with linting, type checks, algorithm and database tests, end-to-end browser tests and a load test.',
-links:[]}
+links:[{label:'Live site',url:'https://cerebrogenie.onrender.com/'}]}
 ];
 
 const S=[

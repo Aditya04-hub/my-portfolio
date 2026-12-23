@@ -59,6 +59,7 @@
         ],
         "testing": "Linting, type checks, algorithm tests, database tests, end-to-end browser tests in Chrome and a load test",
         "tools": ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "shadcn/ui", "React Flow", "Recharts", "Supabase", "PostgreSQL"],
+        "live_site": "https://cerebrogenie.onrender.com/",
         "not_this": "CerebroGenie is NOT a mentorship platform and has no chatbot. Do not describe it that way.",
         "patent_link": "The method is the basis of Aditya's published Indian patent application, number 202641085223 (publication IN202641085223), on which he is a co-inventor. The application is published, NOT granted."
       },
