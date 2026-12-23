@@ -19,6 +19,7 @@
 <meta name="aditya-ai-endpoint" content="https://aditya-ai-backend-tpnm.onrender.com/api/chat">
 </head>
 <body>
+<canvas id="ribbon-bg" aria-hidden="true"></canvas>
 <div id="pg"></div>
 <header class="w">
 <nav><span>Aditya Rai</span><div><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
@@ -53,14 +54,17 @@
 <div>
 <p>I'm a B.Tech Information Technology student at Vellore Institute of Technology (2024 to 2028). I like problems where a model has to be right for real people: grading retinal scans for diabetic retinopathy, catching tampered files on a Linux machine, or finding the best learning path for a student.</p>
 <p>I work mostly in Python and PyTorch, build backends with FastAPI and Flask, and I'm a co-inventor on a published patent application for an adaptive learning system.</p>
-<div class="stats"><div><b data-n="8.38" data-d="2">8.38</b>CGPA at VIT</div><div><b data-n="0.916" data-d="3">0.916</b>QWK on retinal grading</div><div><b data-n="1" data-d="0">1</b>patent published</div></div>
+<div class="stats"><div><b data-n="8.38" data-d="2">8.38</b>CGPA at VIT</div><div><b data-n="0.914" data-d="3">0.914</b>QWK on retinal grading</div><div><b data-n="1" data-d="0">1</b>patent published</div></div>
 </div>
 </div>
 </section>
 
-<section class="w" id="work">
-<h2>Selected work</h2>
-<div class="grid" id="projects"></div>
+<section class="pj" id="work">
+<div class="w">
+<h2>Projects</h2>
+<p class="pj-sub">Click a folder to open it.</p>
+<div class="folders" id="folders"></div>
+</div>
 </section>
 
 <section class="w" id="skills">
@@ -72,9 +76,15 @@
 </div>
 </section>
 
-<section class="w" id="path">
-<h2>Education, achievements and activities</h2>
-<div class="tl" id="tl"></div>
+<section class="edu-graph" id="path" aria-labelledby="edu-h">
+<div class="edu-sticky w">
+<h2 id="edu-h">Education, achievements and activities</h2>
+<div class="edu-body">
+<div class="edu-chart"><svg id="eduSvg" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"></svg></div>
+<ul class="edu-list" id="eduList"></ul>
+</div>
+<div class="edu-hint" id="eduHint" aria-hidden="true">Keep scrolling</div>
+</div>
 </section>
 
 <section class="contact" id="contact">
@@ -86,9 +96,30 @@
 <div class="big-name" aria-hidden="true">Aditya Rai</div>
 </div>
 </section>
+<div class="pv" id="pv" role="dialog" aria-modal="true" aria-labelledby="pvName" hidden>
+<div class="pv-bd" id="pvBd"></div>
+<div class="pv-card" id="pvCard">
+<div class="pv-face pv-front"><div class="pv-big" id="pvFront"></div><div class="pv-small">Opening project</div></div>
+<div class="pv-face pv-back" id="pvBack">
+<div class="pv-top">
+<div><span class="pv-status" id="pvStatus"></span><h2 class="pv-name" id="pvName"></h2><p class="pv-tag" id="pvTag"></p></div>
+<button class="pv-close" id="pvClose" type="button" aria-label="Close project">×</button>
+</div>
+<div class="pv-links" id="pvLinks"></div>
+<div class="pv-shot" id="pvShot"></div>
+<div class="pv-grid">
+<div><h3>The problem</h3><p id="pvProblem"></p></div>
+<div><h3>What I built</h3><p id="pvBuilt"></p></div>
+<div><h3>Tech stack</h3><div class="pv-chips" id="pvStack"></div></div>
+<div><h3>Results and learnings</h3><p id="pvResult"></p></div>
+</div>
+</div>
+</div>
+</div>
 <footer><div class="w">© 2026 Aditya Rai. All rights reserved.</div></footer>
 
 <script src="script.js"></script>
+<script src="ribbon.js" defer></script>
 <script src="chatbot.js" defer></script>
 </body>
 </html>

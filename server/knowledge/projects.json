@@ -1,6 +1,6 @@
 {
   "section": "Projects",
-  "keywords": ["project", "projects", "built", "build", "work", "portfolio", "cerebrogenie", "cerebro", "genie", "netra", "netrarakshak", "rakshak", "retina", "retinal", "retinopathy", "diabetic", "eye", "fundus", "medical", "fileguardian", "file guardian", "linux", "security", "monitor", "mentor", "mentorship", "learning", "accuracy", "model", "results", "metrics", "explain"],
+  "keywords": ["project", "projects", "built", "build", "work", "portfolio", "cerebrogenie", "cerebro", "genie", "netra", "netrarakshak", "rakshak", "retina", "retinal", "retinopathy", "diabetic", "eye", "fundus", "medical", "fileguardian", "file guardian", "linux", "windows", "security", "monitor", "integrity", "operating system", "mentor", "mentorship", "learning", "study", "prerequisite", "cognitive", "ambupath", "ambu", "ambulance", "route", "routing", "map", "hospital", "dijkstra", "shortest path", "accuracy", "model", "results", "metrics", "explain"],
   "content": {
     "projects": [
       {
@@ -8,57 +8,98 @@
         "one_line": "AI-powered diabetic retinopathy screening and grading from retinal fundus images.",
         "plain_language": "Diabetes can damage the blood vessels in the back of the eye. This project trains deep learning models to look at photos of the retina and grade how severe that damage is, so that people who need a specialist could be flagged earlier. It is a research and academic project.",
         "task": "5-grade diabetic retinopathy classification, plus a referable vs non-referable DR view",
-        "dataset_size": "8,520 retinal images",
+        "dataset": "APTOS 2019 + EyePACS: 8,662 images; 142 exact duplicates removed with MD5 hashes, leaving 8,520 retinal images",
+        "split": "Stratified 80:20 split: 6,134 training, 682 validation, 1,704 test images",
         "approach": [
-          "Compared 5 CNN / Transformer hybrid deep learning models",
-          "Architectures explored include ResNet-50 and Vision Transformer (ViT-B/16) in a hybrid design",
-          "CLAHE (contrast limited adaptive histogram equalization) preprocessing of fundus images",
-          "Stratified 10-fold cross-validation",
-          "GAN-based augmentation applied to training data only",
-          "Grad-CAM explainability to show which retinal regions drove a prediction",
-          "A super-resolution network that recovers 86% of the accuracy lost on low-resolution scans"
+          "Preprocessing: border crop, square padding, resize to 416 px, CLAHE contrast enhancement on the lightness channel",
+          "Conditional GAN adding 25 synthetic images per class, trained on training data only",
+          "Compared 5 hybrid models: ResNet-50 + ViT-style projection head, EfficientNet-B0 + attention, ResNet-34 + Swin-style head, DenseNet-121 + Transformer, ResNet-18 + BiLSTM. The ViT and Swin parts are lightweight projection heads, not full ViT-B/16 or Swin networks",
+          "Final model: a soft-voting ensemble of the two best networks, chosen by validation macro F1",
+          "8-view test-time augmentation on test images only",
+          "Stratified 10-fold cross-validation of the ResNet-50 hybrid",
+          "Grad-CAM heatmaps and referral advice on a screening card for each prediction",
+          "Trained with PyTorch on an RTX 3050 laptop GPU"
         ],
-        "reported_results_on_portfolio": {
-          "accuracy": "85.04%",
-          "quadratic_weighted_kappa": "0.916",
-          "auc": "97.66%",
-          "macro_precision": "84.96%",
-          "macro_recall": "84.43%",
-          "macro_f1": "84.62%",
-          "weighted_f1": "85.05%",
-          "referable_dr_accuracy": "92.78%",
-          "referable_dr_sensitivity": "90.75%",
-          "referable_dr_specificity": "94.93%"
+        "final_test_results": {
+          "test_images": "1,704",
+          "accuracy": "85.45%",
+          "macro_precision": "85.59%",
+          "macro_recall": "84.42%",
+          "macro_f1": "84.96%",
+          "weighted_f1": "85.36%",
+          "auc": "97.60%",
+          "quadratic_weighted_kappa": "0.914"
         },
-        "tools": ["Python", "PyTorch", "CNNs", "Vision Transformers", "OpenCV", "Transfer learning"],
+        "single_model_test_accuracy": {
+          "ResNet-50 + ViT-style": "84.45%",
+          "EfficientNet-B0 + attention": "83.27%",
+          "ResNet-34 + Swin-style": "82.81%",
+          "ResNet-18 + BiLSTM": "80.58%",
+          "DenseNet-121 + Transformer": "79.40%"
+        },
+        "cross_validation": "10-fold CV of the ResNet-50 hybrid: mean accuracy 79.42% ± 1.30%, macro F1 77.66%, QWK 0.888",
+        "comparison": "Beats the base paper it compares against (84.55% accuracy, 94.04% AUC) on all 5 compared metrics",
+        "gan_effect": "The GAN images moved test accuracy from 76.41% to 76.88% in an ablation, which is within noise",
+        "honest_limits": "The split is by image, so edited copies of the same eye can land in both training and test data. On test eyes never seen in training the accuracy is 85.42%; on original (non-augmented) photos only it is 80.48%. Mention these when asked how reliable the numbers are.",
+        "tools": ["Python", "PyTorch", "TorchVision", "OpenCV", "scikit-learn", "CNNs", "Vision Transformers", "Conditional GAN", "Grad-CAM"],
         "important_limits": "This is a research project. It is not clinically approved, not a medical device and not deployed in hospitals. Never say otherwise."
       },
       {
         "name": "CerebroGenie",
-        "one_line": "An intelligent student mentorship and personalized learning platform.",
+        "full_title": "Cognitive Load and Prerequisite Path Optimizer for Adaptive Learning Systems",
+        "one_line": "A web app that works out a study order which respects topic prerequisites and avoids cognitive overload.",
+        "plain_language": "Students often study topics in the wrong order or take on too much at once. In CerebroGenie a learner lists the topics of a subject, which topics depend on which, how complex each one is and how familiar it already feels. The app builds a prerequisite graph, estimates the cognitive load of every topic and computes a study order that respects every prerequisite while avoiding overload.",
         "features": [
-          "Connects students with mentors",
-          "Personalized, optimized learning paths",
-          "Learning resource recommendations",
-          "Student progress tracking",
-          "Mentor-student interaction",
-          "Planned intelligent chatbot capability"
+          "Prerequisite graph of topics, shown visually",
+          "Cognitive load estimate for every topic",
+          "A study order that respects prerequisites and avoids overload",
+          "The order adapts when the learner finishes a topic or changes a rating, and every change is explained",
+          "User accounts and saved plans in Supabase (PostgreSQL with row-level security)",
+          "Uses no paid service and no AI API"
         ],
-        "patent_link": "Its learning path optimizer (a cognitive load and prerequisite path optimizer for an adaptive learning platform) is the basis of Aditya's published patent application, number 202641085223 (publication IN202641085223). The application is published, NOT granted."
+        "testing": "Linting, type checks, algorithm tests, database tests, end-to-end browser tests in Chrome and a load test",
+        "tools": ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "shadcn/ui", "React Flow", "Recharts", "Supabase", "PostgreSQL"],
+        "not_this": "CerebroGenie is NOT a mentorship platform and has no chatbot. Do not describe it that way.",
+        "patent_link": "The method is the basis of Aditya's published Indian patent application, number 202641085223 (publication IN202641085223), on which he is a co-inventor. The application is published, NOT granted."
       },
       {
         "name": "FileGuardian",
-        "one_line": "A real-time Linux file access monitor.",
+        "one_line": "Real-time file monitoring and integrity checking for Linux and Windows.",
+        "context": "Built for an Operating Systems and Systems Security project.",
+        "plain_language": "A tampered config file, a dropped private key or a deleted protected file is easy to miss. FileGuardian watches a folder and reports, as it happens, what changed, which process did it and whether it looks suspicious.",
         "features": [
-          "SHA-256 integrity checks to catch tampered files",
-          "Process attribution via /proc and auditd (which process touched which file)",
-          "A rule-based policy engine",
-          "A live dashboard (Flask with server-sent events)",
-          "SQLite in WAL mode",
-          "Sustains about 350 file events per second",
-          "Covered by 40+ automated tests"
+          "Captures file events with watchdog (inotify on Linux, ReadDirectoryChangesW on Windows) and removes duplicates within 150 ms",
+          "File integrity monitoring: streaming SHA-256 hashes in 64 KB chunks, checked against an approved baseline",
+          "Process attribution through auditd or /proc/<pid>/fd with a confidence level; it records UNVERIFIED instead of guessing a process",
+          "A policy engine with 10 rules, and related alerts grouped into incidents within a 300 second window",
+          "Alert triage, a live Flask dashboard over Server-Sent Events and a command-line tool",
+          "CSV and JSON export protected against spreadsheet formula injection (CWE-1236)",
+          "SQLite in WAL mode with a write lock; Docker image; CI on Ubuntu and Windows with GitHub Actions",
+          "A public read-only demo where visitors trigger safe scripted attacks on a sandbox folder"
         ],
-        "tools": ["Python", "Flask", "SQLite", "inotify", "auditd", "Linux"]
+        "results": {
+          "processing_latency": "mean 12.34 ms, p50 11.87 ms, p95 15.79 ms, p99 19.23 ms",
+          "end_to_end_throughput": "81.02 events per second, 200 of 200 events captured, 0 dropped",
+          "database_throughput": "353.5 events per second under 500 concurrent inserts with 0 lock errors",
+          "tests": "Test suites pass 13/13, 9/9 and 17/17, and all 26 of 26 web routes pass"
+        },
+        "known_limits": "Process attribution is off by default on Windows, and on Linux without auditd it is best-effort.",
+        "live_demo": "https://fileguardian-demo.onrender.com",
+        "tools": ["Python", "Flask", "watchdog", "psutil", "SQLite", "Server-Sent Events", "auditd", "Docker", "GitHub Actions"]
+      },
+      {
+        "name": "Ambupath",
+        "one_line": "An ambulance route planner on a real map.",
+        "status": "Listed as Live on the portfolio. No public link is listed, so do not give or invent a URL.",
+        "plain_language": "In an emergency every minute counts. In Ambupath you type a pickup place and a hospital as plain names, for example VIT Vellore to CMC Hospital Vellore, and it draws the quickest road route on a map with its distance and travel time.",
+        "features": [
+          "Place names turned into coordinates with the OpenStreetMap Nominatim geocoder",
+          "Road route computed with OSRM and drawn on a Leaflet map with OpenStreetMap tiles",
+          "Shows the route distance in km and the estimated travel time in minutes",
+          "Dijkstra's shortest-path algorithm written in C, with his own binary min-heap and adjacency list, for weighted undirected graphs of up to 500 places and 20,000 roads; runs in O((V + E) log V)",
+          "A Node.js and Express server sends a city graph to the C program and returns the shortest path and its distance as JSON"
+        ],
+        "tools": ["HTML", "CSS", "JavaScript", "Leaflet", "OpenStreetMap", "Nominatim", "OSRM", "Node.js", "Express", "C"]
       }
     ]
   }

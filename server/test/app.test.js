@@ -52,7 +52,7 @@ test('answers a question through Gemini with the knowledge base and system promp
 });
 
 test('sends conversation history so follow-up questions have context', async () => {
-  const g = fakeGemini(() => okReply('It reported 85.04% accuracy.'));
+  const g = fakeGemini(() => okReply('It reported 85.45% accuracy.'));
   const s = await start({ apiKey: FAKE_KEY, fetchImpl: g.fetchImpl });
   try {
     const history = [

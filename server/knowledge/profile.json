@@ -11,7 +11,7 @@
     "headline_facts": [
       "CGPA 8.38 out of 10 at VIT",
       "Co-inventor on one published patent application (not granted)",
-      "0.916 quadratic weighted kappa (QWK) on retinal image grading in NetraRakshak AI"
+      "0.914 quadratic weighted kappa (QWK) and 85.45% accuracy on retinal image grading in NetraRakshak AI"
     ]
   }
 }

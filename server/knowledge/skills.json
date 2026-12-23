@@ -12,7 +12,9 @@
     "cs_fundamentals": ["DSA", "OOP", "DBMS", "Operating systems"],
     "where_used": {
       "Python, PyTorch, CNNs, OpenCV": "NetraRakshak AI",
-      "Python, Flask, SQLite, Linux internals (inotify, /proc, auditd)": "FileGuardian",
+      "Python, Flask, SQLite, Linux internals (inotify, /proc, auditd), Docker": "FileGuardian",
+      "TypeScript, Next.js, React, Tailwind CSS, Supabase (PostgreSQL)": "CerebroGenie",
+      "C (Dijkstra with a binary heap), JavaScript, Node.js, Express, Leaflet": "Ambupath",
       "MATLAB, Simulink": "A value-added course at VIT"
     }
   }

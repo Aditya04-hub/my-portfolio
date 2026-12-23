@@ -16,7 +16,7 @@ const LIMITS = {
 const SITE_ROOT = path.join(__dirname, '..', '..');
 // Only these files are served when SERVE_STATIC is on. Nothing else in the
 // project (server code, .env, node_modules) can be reached over HTTP.
-const STATIC_FILES = ['index.html', 'style.css', 'script.js', 'chatbot.css', 'chatbot.js'];
+const STATIC_FILES = ['index.html', 'style.css', 'script.js', 'chatbot.css', 'chatbot.js', 'ribbon.js'];
 const STATIC_DIRS = ['images', 'assets'];
 
 // Strip control characters except newline and tab.
