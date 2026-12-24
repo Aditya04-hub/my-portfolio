@@ -62,7 +62,7 @@
   root.className = 'aai';
   root.innerHTML = `
 <button class="aai-fab" type="button" aria-label="Ask Aditya AI" aria-haspopup="dialog" aria-expanded="false" aria-controls="aai-panel">
-  <span class="aai-say" aria-hidden="true">Let's build something amazing!</span>
+  <span class="aai-say" aria-hidden="true">Know about Aditya</span>
   <span class="aai-peek" aria-hidden="true"><span class="aai-rise">${robot(1)}</span></span>
   <span class="aai-pill"></span><span class="aai-grip l"></span><span class="aai-grip r"></span>
   <b>Ask<span class="aai-long"> Aditya AI</span></b>
